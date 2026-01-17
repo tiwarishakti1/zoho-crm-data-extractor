@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Zoho CRM Data Extractor",
+  "version": "1.0.0",
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": ["https://*.zoho.com/*"],
+  "background": {
+    "service_worker": "src/background/serviceWorker.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.zoho.com/*"],
+      "js": ["src/content/index.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
